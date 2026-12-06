@@ -1,5 +1,4 @@
 import 'dart:io';
-
 import 'produk.dart';
 import 'produksususteril.dart';
 import 'produksusuuht.dart';
@@ -36,6 +35,7 @@ void main() {
       case 1:
         stdout.write('Nama Produk Susu Steril : ');
         var inputnama = stdin.readLineSync()!;
+
         stdout.write('Harga Produk Susu Steril : ');
         var inputharga = double.parse(stdin.readLineSync()!); // mengubah input string menjadi angka desimal (double)
         
@@ -49,6 +49,7 @@ void main() {
           stdout.write('Berapa persen diskon ? (tanpa %): ');
           inputdiskon = int.parse(stdin.readLineSync()!);
         }
+        
         var kemasan;
         if (inputkemasan == 1) {
           kemasan = 'Kaca';
@@ -79,8 +80,10 @@ void main() {
       case 2:
         stdout.write('Nama Produk Susu UHT : ');
         var inputnama = stdin.readLineSync()!;
+
         stdout.write('Harga Produk Susu UHT : ');
-        var inputharga = double.parse(stdin.readLineSync()!);
+        var inputharga = double.parse(stdin.readLineSync()!); // mengubah input string menjadi angka desimal (double)
+
         stdout.write('Rasa Produk Susu UHT: ');
         var inputrasa = stdin.readLineSync()!;
 
