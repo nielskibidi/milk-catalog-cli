@@ -28,28 +28,19 @@ void main() {
     stdout.writeln('2. Produk Susu UHT');
     stdout.writeln('==========================');
     stdout.write('Pilih Produk (1/2): ');
-    var input = int.parse(stdin.readLineSync()!); // membaca input angka dari user & mengubah string ke int
+    var input = int.parse(stdin.readLineSync()!.trim()); // membaca input angka dari user & mengubah string ke int
     switch (input) {
 
       // objek susu steril
       case 1:
         stdout.write('Nama Produk Susu Steril : ');
-        var inputnama = stdin.readLineSync()!;
+        var inputnama = stdin.readLineSync()!.trim();
 
         stdout.write('Harga Produk Susu Steril : ');
-        var inputharga = double.parse(stdin.readLineSync()!); // mengubah input string menjadi angka desimal (double)
+        var inputharga = double.parse(stdin.readLineSync()!.trim()); // mengubah input string menjadi angka desimal (double)
         
         stdout.write('Kemasan Produk Susu Steril (1. Kaca / 2. Kaleng): ');
-        var inputkemasan = int.parse(stdin.readLineSync()!);
-        
-        stdout.write('Apakah ada Diskon (y/t) : ');
-        var verifdiskon = stdin.readLineSync()!.toLowerCase().trim();
-        var inputdiskon = 0;
-        if (verifdiskon == 'ya' || verifdiskon == 'y') {
-          stdout.write('Berapa persen diskon ? (tanpa %): ');
-          inputdiskon = int.parse(stdin.readLineSync()!);
-        }
-        
+        var inputkemasan = int.parse(stdin.readLineSync()!.trim());
         var kemasan;
         if (inputkemasan == 1) {
           kemasan = 'Kaca';
@@ -57,6 +48,14 @@ void main() {
           kemasan = 'Kaleng';
         } else {
           kemasan = '';
+        }
+
+        stdout.write('Apakah ada Diskon (y/t) : ');
+        var verifdiskon = stdin.readLineSync()!.toLowerCase().trim();
+        var inputdiskon = 0;
+        if (verifdiskon == 'y' || verifdiskon == 'ya') {
+          stdout.write('Berapa persen diskon ? (tanpa %): ');
+          inputdiskon = int.parse(stdin.readLineSync()!.trim());
         }
 
         var produkbaru = Produksususteril(
@@ -79,13 +78,13 @@ void main() {
       // objek susu uht
       case 2:
         stdout.write('Nama Produk Susu UHT : ');
-        var inputnama = stdin.readLineSync()!;
+        var inputnama = stdin.readLineSync()!.trim();
 
         stdout.write('Harga Produk Susu UHT : ');
-        var inputharga = double.parse(stdin.readLineSync()!); // mengubah input string menjadi angka desimal (double)
+        var inputharga = double.parse(stdin.readLineSync()!.trim()); // mengubah input string menjadi angka desimal (double)
 
         stdout.write('Rasa Produk Susu UHT: ');
-        var inputrasa = stdin.readLineSync()!;
+        var inputrasa = stdin.readLineSync()!.trim();
 
         var produkbaru = Produksusuuht(
           id: nomor,
@@ -127,7 +126,7 @@ void main() {
     lihatproduk(); // menampilkan daftar agar user tahu id mana yang ingin dihapus
     if (katalog.length > 0) {
       stdout.write('Pilih id produk yang mau dihapus (1/2/3...) : ');
-      var input = int.parse(stdin.readLineSync()!);
+      var input = int.parse(stdin.readLineSync()!.trim());
       var posisi = -1;
       var produkterpilih;
       for (var i = 0; i < katalog.length; i++) {
@@ -142,7 +141,7 @@ void main() {
         print('Produk tidak ada dalam list');
       } else {
         stdout.write(
-          'Apakah Anda yakin hapus produk ${produkterpilih.getnama}? (y/t): ',
+          'Apakah Anda yakin hapus produk ${produkterpilih.getnama}? (y/t): '
         );
         var verifinput = stdin.readLineSync()!.toLowerCase().trim();
         if (verifinput == 'y' || verifinput == 'ya') {
@@ -159,7 +158,7 @@ void main() {
     lihatproduk(); // menampilkan daftar agar user tahu id mana yang ingin dihapus
     if (katalog.isNotEmpty) {
       stdout.write('Pilih id produk yang mau diupdate (1/2/3...) : ');
-      var input = int.parse(stdin.readLineSync()!);
+      var input = int.parse(stdin.readLineSync()!.trim());
       var posisi = -1;
       Produk? produkterpilih;
 
@@ -180,15 +179,15 @@ void main() {
         // cek tipe produk menggunakan 'is' dan update via Setter
         if (produkterpilih is Produksususteril) {
           stdout.write('Nama Baru (${produkterpilih.getnama}) : ');
-          produkterpilih.setnama = stdin.readLineSync()!;
+          produkterpilih.setnama = stdin.readLineSync()!.trim();
 
           stdout.write('Harga Baru (${produkterpilih.getharga}) : ');
-          var hargaBaru = double.parse(stdin.readLineSync()!);
+          var hargaBaru = double.parse(stdin.readLineSync()!.trim());
           produkterpilih.setharga = hargaBaru;
 
           stdout.write(
               'Kemasan Baru (1. Kaca / 2. Kaleng) [Saat ini: ${produkterpilih.getkemasan}]: ');
-          var inputkemasan = int.parse(stdin.readLineSync()!);
+          var inputkemasan = int.parse(stdin.readLineSync()!.trim());
           if (inputkemasan == 1) {
             produkterpilih.setkemasan = 'Kaca';
           } else if (inputkemasan == 2) {
@@ -197,9 +196,9 @@ void main() {
 
           stdout.write('Apakah ada Diskon? (y/t) : ');
           var verifdiskon = stdin.readLineSync()!.toLowerCase().trim();
-          if (verifdiskon == 'ya' || verifdiskon == 'y') {
+          if (verifdiskon == 'y' || verifdiskon == 'ya') {
             stdout.write('Berapa persen diskon ? (tanpa %): ');
-            var inputdiskon = int.parse(stdin.readLineSync()!);
+            var inputdiskon = int.parse(stdin.readLineSync()!.trim());
             produkterpilih.sethargadiskon =
                 produkterpilih.hargaDiskon(inputdiskon, hargaBaru);
           } else {
@@ -209,13 +208,13 @@ void main() {
 
         } else if (produkterpilih is Produksusuuht) {
           stdout.write('Nama Baru (${produkterpilih.getnama}) : ');
-          produkterpilih.setnama = stdin.readLineSync()!;
+          produkterpilih.setnama = stdin.readLineSync()!.trim();
 
           stdout.write('Harga Baru (${produkterpilih.getharga}) : ');
-          produkterpilih.setharga = double.parse(stdin.readLineSync()!);
+          produkterpilih.setharga = double.parse(stdin.readLineSync()!.trim());
 
           stdout.write('Rasa Baru (${produkterpilih.getrasa}) : ');
-          produkterpilih.setrasa = stdin.readLineSync()!;
+          produkterpilih.setrasa = stdin.readLineSync()!.trim();
 
           print('Produk Susu UHT berhasil diupdate!');
         }
@@ -226,7 +225,7 @@ void main() {
   while (jalan == true) {
     tampilmenu();
     stdout.write('Pilih Menu (1/2/3/4): ');
-    var input = int.parse(stdin.readLineSync()!);
+    var input = int.parse(stdin.readLineSync()!.trim());
     switch (input) {
       case 1:
         tambahproduk();
